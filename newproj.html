@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👟 Premium Shoe Store</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+nav {
+    background: #222;
+    text-align: center;
+    padding: 10px;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #ff9800;
+    border: none;
+}
+
+.section {
+    display: none;
+    padding: 30px;
+    animation: fade 0.5s ease-in-out;
+}
+
+@keyframes fade {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 200px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.buy {
+    background: #28a745;
+    color: white;
+}
+
+.cart-btn {
+    background: #007bff;
+    color: white;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+.cart-box {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>👟 Premium Shoe Store</h1>
+<p>Step Into Style</p>
+</header>
+
+<nav>
+<button class="active" onclick="showSection('home', this)">Home</button>
+<button onclick="showSection('products', this)">Products</button>
+<button onclick="showSection('cart', this)">Cart 🛒</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section">
+<h2>Welcome to the Premium Collection</h2>
+<p>High quality. Affordable price. Fast delivery.</p>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="section">
+<h2>Available Shoes</h2>
+
+<div class="products-grid">
+
+    <div class="card">
+        <img src="image/nikeairmax.avif" class="product-image">
+        <h3>Nike Air Max</h3>
+        <p>₱4,500</p>
+        <button class="buy" onclick="addToCart('Nike Air Max', 4500)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="image/ULTRABOOST_1.0_SHOES_Grey_IE8976_db01_00_standard.tiff.avif" class="product-image">
+        <h3>Adidas Ultraboost</h3>
+        <p>₱4,200</p>
+        <button class="buy" onclick="addToCart('Adidas Ultraboost', 4200)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" class="product-image">
+        <h3>Puma RS-X</h3>
+        <p>₱4,000</p>
+        <button class="buy" onclick="addToCart('Puma RS-X', 4000)">Add to Cart</button>
+    </div>
+
+</div>
+</div>
+
+<!-- CART -->
+<div id="cart" class="section">
+<h2>Your Cart 🛒</h2>
+<div class="cart-box">
+<ul id="cartItems"></ul>
+<h3>Total: ₱<span id="total">0</span></h3>
+<button class="cart-btn" onclick="checkout()">Checkout</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Premium Shoe Store</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function showSection(sectionId, btn) {
+    document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+    document.getElementById(sectionId).style.display = 'block';
+
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+    const list = document.getElementById('cartItems');
+    list.innerHTML = "";
+    cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.name + " - ₱" + item.price;
+        list.appendChild(li);
+    });
+    document.getElementById('total').textContent = total;
+}
+
+function checkout() {
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+    } else {
+        alert("Order placed successfully! 🎉");
+        cart = [];
+        total = 0;
+        updateCart();
+    }
+}
+
+showSection('home', document.querySelector('nav button'));
+</script>
+
+</body>
+</html>
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
